@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبرني من أوراقي ☕</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top" onclick="openHome()"><h1>☕ اختبرني من أوراقي</h1><small>حوّل أوراق العمل المحلولة إلى اختبارات إلكترونية</small></header>
+
+<main id="home" class="view">
+  <section class="card">
+    <h2>إعدادات Gemini</h2>
+    <div class="row">
+      <label>مفتاح API<input id="key" type="password" placeholder="AIza..." autocomplete="off"></label>
+      <label>الموديل<select id="model" disabled><option>أدخل المفتاح أولاً</option></select></label>
+      <button class="btn" id="verify">تحقق من المفتاح</button>
+    </div>
+    <p id="s1" class="st"></p>
+  </section>
+
+  <section class="card">
+    <h2>ارفع ملف أوراق العمل</h2>
+    <div class="row">
+      <label>اسم المجموعة (اختياري)<input id="gname" placeholder="مثال: علوم - الفترة الثانية"></label>
+      <label>ملف PDF<input id="file" type="file" accept="application/pdf"></label>
+      <button class="btn" id="gen">أنشئ الاختبارات</button>
+    </div>
+    <p id="s2" class="st"></p>
+  </section>
+
+  <section>
+    <h2>مجموعاتي</h2>
+    <div id="groups" class="cards"></div>
+  </section>
+</main>
+
+<main id="group" class="view hidden"></main>
+
+<main id="exam" class="view hidden">
+  <div class="ebar"><span id="eTotal"></span><b id="eTitle"></b><button class="btn ghost light" onclick="leave()">خروج</button></div>
+  <div class="egrid">
+    <div id="qpane" class="card"></div>
+    <aside>
+      <div class="box center"><small>الوقت المتبقي</small><b id="timer" class="timer">--:--</b></div>
+      <div id="nav"></div>
+    </aside>
+  </div>
+</main>
+
+<div id="modal" class="modal hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
